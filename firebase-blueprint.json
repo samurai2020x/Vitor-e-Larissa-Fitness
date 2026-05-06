@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "A student profile managed by the teacher.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "goal": { "type": "string" },
+        "notes": { "type": "string", "description": "Teacher's general notes about the student." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name"]
+    },
+    "Exercise": {
+      "title": "Exercise",
+      "description": "An exercise in the library.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "muscleGroup": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["name"]
+    },
+    "Program": {
+      "title": "Training Program",
+      "description": "A programmed set of exercises for a student.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "name": { "type": "string", "description": "e.g., Treino A, Treino B" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "name"]
+    },
+    "ProgramExercise": {
+      "title": "Program Exercise",
+      "description": "Specific exercise configuration within a program.",
+      "type": "object",
+      "properties": {
+        "programId": { "type": "string" },
+        "exerciseId": { "type": "string" },
+        "sets": { "type": "string" },
+        "reps": { "type": "string" },
+        "restTime": { "type": "string" },
+        "teacherNotes": { "type": "string", "description": "Instructions for improvement." },
+        "order": { "type": "number" }
+      },
+      "required": ["programId", "exerciseId"]
+    },
+    "LoadLog": {
+      "title": "Load Progression Log",
+      "description": "Record of load progression entered by student or teacher.",
+      "type": "object",
+      "properties": {
+        "programExerciseId": { "type": "string" },
+        "load": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "studentNotes": { "type": "string" }
+      },
+      "required": ["programExerciseId", "load", "date"]
+    }
+  },
+  "firestore": {
+    "students": { "schema": "Student", "description": "List of students" },
+    "exercises": { "schema": "Exercise", "description": "Exercise library" },
+    "programs": { "schema": "Program", "description": "Training programs" },
+    "program_exercises": { "schema": "ProgramExercise", "description": "Exercises in programs" },
+    "load_logs": { "schema": "LoadLog", "description": "Load progression history" }
+  }
+}
